@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.snakeai</groupId>
+    <artifactId>SnakeAI</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <dl4j.version>1.0.0-M2.1</dl4j.version>
+    </properties>
+
+
+    <dependencies>
+        <!-- Use locally installed SnakeRunner to ensure mvn exec:java runs the new runner -->
+        <dependency>
+            <groupId>za.ac.wits.snake</groupId>
+            <artifactId>SnakeRunner</artifactId>
+            <version>1.0-local</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+         <!-- Java compiler plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <release>17</release>
+                </configuration>
+            </plugin>
+
+            <!-- Exec plugin to run the app -->
+            <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.1.0</version>
+            <configuration>
+                <mainClass>org.snakeai.MyAgent</mainClass>
+                <arguments>
+                <argument>-develop</argument>
+                </arguments>
+                <classpathScope>compile</classpathScope>
+                <includePluginDependencies>true</includePluginDependencies>
+                <includeSystemScopeDependencies>true</includeSystemScopeDependencies>
+            </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
